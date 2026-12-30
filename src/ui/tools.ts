@@ -8,7 +8,7 @@ const HOME = 'https://github.com/valb-mig?tab=repositories'
 
 const layout = {
   wide: {
-    tile: 48, step: 40, left: 112, top: 18, start: -12, end: 346,
+    tile: 48, step: 40, left: 112, top: 18, start: -20, end: 346,
     ring: '',
     arrow: 'M91 40C81 43 71 40 62 31M73 30L61 30.5L64 42',
     note: [24, 26],

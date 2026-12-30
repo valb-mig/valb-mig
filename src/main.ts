@@ -61,7 +61,7 @@ const whole = (id: string, alt: string, link: string, wide: Piece['wide'], narro
 const blocks: Piece[][][] = [
   [
     [
-      whole('person', `${me.name}: ${who.time} as a software developer`, me.links['linkedin'] ?? home, person(who, 'wide', 487, 92), person(who, 'narrow', NARROW, 78)),
+      whole('person', `${me.name}: ${who.time} as a software developer`, me.links['linkedin'] ?? home, person(who, 'wide', 479, 92), person(who, 'narrow', NARROW, 78)),
       ...tools(kept, { wide: 92, narrow: 80 }),
     ],
   ],

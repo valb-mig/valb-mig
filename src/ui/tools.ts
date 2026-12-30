@@ -46,12 +46,12 @@ const art = (tools: Tool[], kind: keyof typeof layout): Art => (t) => {
   )
 }
 
-export function tools(items: Tool[], heights: { wide: number; narrow: number }): Piece[] {
+export function tools(items: Tool[], heights: { wide: number; narrow: number }, lift = 0): Piece[] {
   const slice = (kind: keyof typeof layout, x: number, end: number) => ({
     x,
-    y: -4,
+    y: kind === 'wide' ? -4 - lift : -4,
     width: end - x,
-    height: heights[kind],
+    height: heights[kind] + (kind === 'wide' ? lift : 0),
     art: art(items, kind),
   })
   const edge = (kind: keyof typeof layout, i: number) => {

@@ -1,14 +1,17 @@
 import { measure } from '../core/text.ts'
-import { baseline, esc, type Frame, image, outline, rounded, text } from './svg.ts'
+import { chalk } from './chalk.ts'
+import { type Art, baseline, esc, type Frame, image, outline, rounded, text } from './svg.ts'
 
-type Person = { name: string; time: string; photo: string }
+type Person = { name: string; time: string; photo: string; hat?: Art }
+
+export const LIFT = 34
 
 const layout = {
   wide: { photo: 88, gap: 20, name: 32, detail: 16, leading: 22.4, step: 4, top: 2, radius: 19 },
   narrow: { photo: 68, gap: 14, name: 24, detail: 14, leading: 19.6, step: 4, top: 1, radius: 15 },
 }
 
-export function person({ name, time, photo }: Person, kind: keyof typeof layout, width: number, height: number): Frame {
+export function person({ name, time, photo, hat }: Person, kind: keyof typeof layout, width: number, height: number): Frame {
   const l = layout[kind]
   const x = l.photo + l.gap
   const role = 'as a software developer'.split(' ')
@@ -20,9 +23,9 @@ export function person({ name, time, photo }: Person, kind: keyof typeof layout,
   const box = { x: 0, y: l.top, width: l.photo, height: l.photo }
   return {
     x: 0,
-    y: 0,
+    y: hat ? -LIFT : 0,
     width,
-    height,
+    height: height + (hat ? LIFT : 0),
     art: (t) =>
       rounded('photo', box, l.radius, image(box, photo)) +
       outline(box, l.radius, t.border) +
@@ -36,6 +39,7 @@ export function person({ name, time, photo }: Person, kind: keyof typeof layout,
             { size: l.detail, fill: t.muted },
           ),
         )
-        .join(''),
+        .join('') +
+      (hat ? `<g transform="scale(${l.photo / 88})">${chalk('hat', hat(t), 4.15)}</g>` : ''),
   }
 }

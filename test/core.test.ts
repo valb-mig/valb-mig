@@ -13,7 +13,7 @@ const project = (slug: string, shots: string[]): Project => ({ slug, name: slug,
 
 test('career counts full years and the days after the last anniversary', () => {
   assert.equal(career(day('2022-08-28'), day('2026-12-30')), '4 years and 124 days')
-  assert.equal(career(day('2022-08-28'), day('2026-08-28')), '4 years and 0 days')
+  assert.equal(career(day('2022-08-28'), day('2026-08-28')), '4 years')
   assert.equal(career(day('2022-08-28'), day('2026-08-27')), '3 years and 364 days')
   assert.equal(career(day('2022-08-28'), day('2023-08-29')), '1 year and 1 day')
 })

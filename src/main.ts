@@ -2,14 +2,16 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { career } from './core/career.ts'
 import { ranking, used } from './core/language.ts'
+import { local, today } from './core/season.ts'
 import { Cortex } from './infra/cortex.ts'
 import { Github } from './infra/github.ts'
 import { Magick } from './infra/magick.ts'
-import { cortex, images, live, looks, tools as kit, user } from './profile.ts'
+import { birthday, cortex, images, live, looks, tools as kit, user } from './profile.ts'
 import { bento } from './ui/bento.ts'
 import { chart } from './ui/chart.ts'
-import { person } from './ui/person.ts'
+import { LIFT, person } from './ui/person.ts'
 import { readme } from './ui/readme.ts'
+import { decor } from './ui/season/decor.ts'
 import { sentence } from './ui/sentence.ts'
 import { more, stack } from './ui/stack.ts'
 import { type Piece, render } from './ui/svg.ts'
@@ -38,7 +40,10 @@ const [star, ...others] = featured
 if (!star) throw new Error('nothing featured')
 
 const photo = await raster.cut('assets/photo.jpg', { x: 0, y: 0, width: 350, height: 350 }, 264)
-const who = { name: me.name, time: career(first, new Date()), photo }
+const day = process.env['TODAY'] ? new Date(`${process.env['TODAY']}T00:00:00Z`) : local(new Date())
+const started = local(first)
+const dress = decor(today(day, { first: started, birthday }), day.getUTCFullYear() - started.getUTCFullYear())
+const who = { name: me.name, time: career(started, day), photo, ...(dress.hat && { hat: dress.hat }) }
 const shares = ranking(repos)
 const kept = await Promise.all(
   [kit.claude, ...apps].map(async ({ slug, name, link, icon }) => ({
@@ -62,10 +67,10 @@ const blocks: Piece[][][] = [
   [
     [
       whole('person', `${me.name}: ${who.time} as a software developer`, me.links['linkedin'] ?? home, person(who, 'wide', 479, 92), person(who, 'narrow', NARROW, 78)),
-      ...tools(kept, { wide: 92, narrow: 80 }),
+      ...tools(kept, { wide: 92, narrow: 80 }, dress.hat ? LIFT : 0),
     ],
   ],
-  [[whole('chart', 'Contributions in the last year', home, chart(days, 'wide', WIDE), chart(days, 'narrow', NARROW))]],
+  [[whole('chart', 'Contributions in the last year', home, chart(days, 'wide', WIDE, dress), chart(days, 'narrow', NARROW, dress))]],
   [[{ id: 'music', alt: 'Listening to', link: `${live}/song`, live: `${live}/music` }]],
   [
     [

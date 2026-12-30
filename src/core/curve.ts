@@ -23,5 +23,5 @@ export function curve(values: number[], width: number, height: number, inset = 4
     const third = step / 3
     return `${d}C${n(x + third)} ${n(ys[i]! + tangents[i]! * third)} ${n(x + step - third)} ${n(y - tangents[i + 1]! * third)} ${n(x + step)} ${n(y)}`
   }, `M0 ${n(ys[0]!)}`)
-  return { path, end: n(ys.at(-1)!) }
+  return { path, end: n(ys.at(-1)!), spots: ys.map((y, i) => ({ x: n(i * step), y: n(y) })) }
 }

@@ -6,6 +6,8 @@ export const images = 'https://raw.githubusercontent.com/valb-mig/valb-mig/outpu
 
 export const live = 'https://valb-mig.vercel.app/api'
 
+export const birthday = { month: 5, day: 7 }
+
 export const tools = {
   apps: ['about', 'dumb.db', 'mindblow', 'mocha'],
   claude: { slug: 'claude', name: 'Claude Code', link: 'https://claude.com/claude-code', icon: 'assets/claude.svg' },

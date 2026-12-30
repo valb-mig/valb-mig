@@ -24,7 +24,25 @@ O primeiro projeto de `featured.json` é o destaque. Os sete seguintes formam o 
 
 ## Publicação
 
-O workflow `Profile` roda todo dia às 6h de Brasília. As imagens vão para o branch `output`, sempre num commit só, e o `README.md` só muda quando a lista de projetos muda.
+O workflow `Profile` roda todo dia pouco depois da meia-noite no horário do Recife. As imagens vão para o branch `output`, sempre num commit só, e o `README.md` só muda quando a lista de projetos muda.
+
+## Temas sazonais
+
+A data escolhe o tema em `src/core/season.ts`, no horário do Recife. O tema muda só o topo: enfeite na foto, gráfico e um recado de giz. Cada tema é um arquivo em `src/ui/season/`.
+
+| Tema | Quando |
+|---|---|
+| `newyear` | 27/12 a 02/01 |
+| `carnival` | sábado a quarta de cinzas, pela conta da Páscoa |
+| `easter` | sexta-feira santa a domingo |
+| `june` | 01/06 a 29/06 |
+| `code` | aniversário do primeiro commit |
+| `coder` | dia 256 do ano |
+| `halloween` | 31/10 |
+| `christmas` | 01/12 a 26/12 |
+| `birthday` | 07/05, só o enfeite da foto; convive com qualquer tema |
+
+Para ver um dia qualquer: `TODAY=2027-06-24 pnpm build`.
 
 ## Música
 

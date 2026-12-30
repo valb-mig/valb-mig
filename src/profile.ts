@@ -16,7 +16,7 @@ export const tools = {
 export const looks: Record<string, Look> = {
   mindblow: { back: '02-board', zoom: 1.5, focus: [0.36, 0.42] },
   gruvi: { back: '02-player', zoom: 1.25, focus: [0.12, 0.4] },
-  'aco.personal': { zoom: 1.7, focus: [0.96, 0.5] },
+  aco: { zoom: 1.7, focus: [0.96, 0.5] },
   mocha: { back: '04-paleta', front: '02-ideias', zoom: 1.35, focus: [0.1, 0.96] },
   'passa-la': { back: '02-busca', zoom: 1.35, focus: [1, 0.45] },
 }

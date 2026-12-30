@@ -2,7 +2,7 @@ name: Profile
 
 on:
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '10 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,6 +15,7 @@ concurrency: profile
 
 jobs:
   publish:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5

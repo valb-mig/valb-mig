@@ -24,7 +24,7 @@ O primeiro projeto de `featured.json` é o destaque. Os sete seguintes formam o 
 
 ## Publicação
 
-O workflow `Profile` roda todo dia pouco depois da meia-noite no horário do Recife. As imagens vão para o branch `output`, sempre num commit só, e o `README.md` só muda quando a lista de projetos muda.
+O workflow `Profile` roda de hora em hora, no minuto 10: o que muda no cortex.public aparece no perfil na rodada seguinte, e a de meia-noite no Recife vira o dia. Para não esperar: `gh workflow run profile.yml`. As imagens vão para o branch `output`, sempre num commit só, e o `README.md` só muda quando a lista de projetos muda.
 
 ## Temas sazonais
 

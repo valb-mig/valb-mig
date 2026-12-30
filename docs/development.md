@@ -26,12 +26,18 @@ O primeiro projeto de `featured.json` é o destaque. Os sete seguintes formam o 
 
 O workflow `Profile` roda todo dia às 6h de Brasília. As imagens vão para o branch `output`, sempre num commit só, e o `README.md` só muda quando a lista de projetos muda.
 
+## Música
+
+O `machine.cortex` captura a música, o `sys.cortex` envia para `POST /api/music` e a faixa do README é o `GET` da mesma rota, na Vercel. Só entra música tocando: pausa e parada não mudam nada. A música atual fica no Runtime Cache da Vercel, sem banco. O README não aceita link que muda, então `GET /api/song` redireciona para a música atual.
+
+`MUSIC_TOKEN`, na Vercel, é o mesmo valor de `CORTEX_LIVE_TOKEN` no `sys.cortex`.
+
 ## Limites do README
 
 - Link dentro de SVG não funciona. Cada área clicável é uma imagem com link, e as fatias ficam coladas lado a lado.
 - Um card que atravessa linhas do bento sai em duas ou três fatias do mesmo desenho.
 - `backdrop-filter` não roda em SVG. O vidro dos cards é uma cópia borrada da imagem.
-- A escala por tamanho de tela usa o descritor de densidade do `srcset` (`1.31x`), porque `width` não aceita media query.
+- A escala por tamanho de tela usa o descritor de densidade do `srcset` (`1.31x`), porque `width` não aceita media query. O proxy do GitHub quebra esse descritor em imagem de fora, por isso a faixa de música recebe `shrink` na URL.
 
 ## Créditos
 

@@ -1,0 +1,40 @@
+name: Profile
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [src/**, assets/**]
+
+permissions:
+  contents: write
+
+concurrency: profile
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - run: node src/main.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish images
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tree=$(git --work-tree=dist add -Af . && git write-tree)
+          git push -f origin "$(git commit-tree "$tree" -m 'chore: atualiza as imagens do perfil'):refs/heads/output"
+          git reset -q
+      - name: Update README
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git add README.md
+          git commit -m "chore: atualiza os projetos do perfil"
+          git push

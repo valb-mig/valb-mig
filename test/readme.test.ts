@@ -16,3 +16,9 @@ test('a piece without a phone version falls back to the blank image', () => {
 test('a slice is moved so that it starts at zero', () => {
   assert.match(render(frame, themes[0]!), /viewBox="0 0 20 5".*translate\(-10 0\)/)
 })
+
+test('a live piece carries the scale in the address', () => {
+  const html = readme('base', [[[{ id: 'm', alt: 'm', link: 'https://x', live: 'https://y/music' }]]])
+  assert.match(html, /srcset="https:\/\/y\/music\?size=narrow&amp;theme=light&amp;shrink=1\.12"/)
+  assert.doesNotMatch(html, /\dx"/)
+})

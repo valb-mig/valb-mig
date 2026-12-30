@@ -5,7 +5,7 @@ import { ranking, used } from './core/language.ts'
 import { Cortex } from './infra/cortex.ts'
 import { Github } from './infra/github.ts'
 import { Magick } from './infra/magick.ts'
-import { cortex, images, looks, tools as kit, user } from './profile.ts'
+import { cortex, images, live, looks, tools as kit, user } from './profile.ts'
 import { bento } from './ui/bento.ts'
 import { chart } from './ui/chart.ts'
 import { person } from './ui/person.ts'
@@ -66,6 +66,7 @@ const blocks: Piece[][][] = [
     ],
   ],
   [[whole('chart', 'Contributions in the last year', home, chart(days, 'wide', WIDE), chart(days, 'narrow', NARROW))]],
+  [[{ id: 'music', alt: 'Listening to', link: `${live}/song`, live: `${live}/music` }]],
   [
     [
       whole(
@@ -98,6 +99,7 @@ const save = async (path: string, body: string) => {
   await writeFile(join(OUT, path), body)
 }
 
+await save('vercel.json', '{ "git": { "deploymentEnabled": false } }\n')
 await save('blank.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>\n')
 for (const piece of blocks.flat(2))
   for (const theme of themes)

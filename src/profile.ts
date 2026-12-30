@@ -4,6 +4,8 @@ export const user = 'valb-mig'
 export const cortex = 'https://valb-mig.github.io/cortex.public'
 export const images = 'https://raw.githubusercontent.com/valb-mig/valb-mig/output'
 
+export const live = 'https://valb-mig.vercel.app/api'
+
 export const tools = {
   apps: ['about', 'dumb.db', 'mindblow', 'mocha'],
   claude: { slug: 'claude', name: 'Claude Code', link: 'https://claude.com/claude-code', icon: 'assets/claude.svg' },

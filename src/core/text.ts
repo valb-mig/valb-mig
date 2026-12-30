@@ -17,3 +17,10 @@ export function wrap(text: string, size: number, room: number) {
 }
 
 export const brief = (text: string) => `${text.split(':')[0]!.replace(/\.$/, '')}.`
+
+export function clip(text: string, size: number, room: number, weight: Weight = 'regular') {
+  if (measure(text, size, weight) <= room) return text
+  const kept = [...text]
+  while (kept.length && measure(`${kept.join('').trimEnd()}…`, size, weight) > room) kept.pop()
+  return `${kept.join('').trimEnd()}…`
+}
